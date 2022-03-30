@@ -96,4 +96,5 @@ There is a cool Spanish guide (not unamiga reloaded related) made by my friend P
 This is a work in progress, several testing must be made but it should work as-is. I take no responsibility for any damage to any equipment that results from the use of this guide. USE AT YOUR OWN RISK!
 
 Don't forget to buy me a kofeeeeee!
+
 [![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H2H51MPWG)
