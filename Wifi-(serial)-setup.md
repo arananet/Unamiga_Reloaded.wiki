@@ -2,7 +2,7 @@
 
 Well, that's the thing that we will discuss here. The ESP module that is available on the Unamiga Reloaded has standard firmware that allows Hayes 1200 AT commands. This firmware is only compatible with the NEXT core. The minimig core does not and will not work with this firmware. That's why you must decide... What core will you use to connect to the internet using the ESP module, the NEXT core, or the Minimig core.
 
-In case you don't want to touch the original firmware, please close this page :). The purpose of this guide is to help you with the ESP8266 configuration in order to use it with the minimig core.
+In case you don't want to touch the original firmware, please close this page :). The purpose of this guide is to help you with the ESP8266 configuration in order to use it with the minimig core. Something that must look easy but's not trivial at all.
 
 ### So what do we need for this?
 
