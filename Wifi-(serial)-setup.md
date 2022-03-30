@@ -8,7 +8,7 @@ In case you don't want to touch the original firmware, please close this page :)
 
 **1-We need to have access to a Linux distribution. I recommend Ubuntu distribution for this work.**
 
-You might ask WHY??? because we can not map the connection between the firmware and the usb to serial programmer using Windows OS, we do can flash the Slip firmware using the graphical ESP programmber with Windows OS but we cannot acces to the firmware configuration, only Linux-based allows us to map a serial device into a network device (see slattach command reference).
+You might ask WHY??? because we can not map the connection between the firmware and the usb to serial programmer using Windows OS, we can flash the Slip firmware using the graphical ESP programmer with Windows OS but we cannot access to the firmware configuration, only Linux-based allows us to map a serial device into a network device (see slattach command reference).
 
 **2-In the case of the ESP-01** (available on the Unamiga Reloaded) we will need a USB to serial adapter, these ones are pretty cheap. Something similar to this, [ESP PROGRAMMER](https://es.aliexpress.com/item/32693314450.html?spm=a2g0o.productlist.0.0.53b459f6lmGwKz&algo_pvid=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11&algo_exp_id=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11-5&pdp_ext_f=%7B%22sku_id%22%3A%2266421586488%22%7D&pdp_pi=-1%3B1.82%3B-1%3B-1%40salePrice%3BEUR%3Bsearch-mainSearch).
 
