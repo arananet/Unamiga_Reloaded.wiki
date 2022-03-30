@@ -77,9 +77,11 @@ Now with this setup, we will be able to connect through port 23 (telnet) instead
 
 ### Final comments
 
-That was the "hard" part of the setup, as for the easy part (workbench setup), please note that the software shipped with the Unamiga Reloaded (the sd card sent as a gift which contains the workbench setup) already has the Genesys stack configured for this modules. So it should run/work directly by calling the Genesys stack and by clicking on the connect button.
+That was the "hard" part of the setup, as for the easy part (workbench setup), please note that in the case of the Unamiga Reloaded (only) the sd card shipped already has the Genesys stack configured for this modules. So it should run/work directly by calling the Genesys stack and by clicking on the connect button.
 
-In case you are using a custom workbench setup, then you will need to install the Genesys TCP, set it up correctly (with the keys, etc) and that will be all. Since as for the minimig core the ESP is a "modem", once you have set it right, you will first "dial-in" to connect to the internet, and then, you can use web browsers like aweb or even connect to the IRC! with the Unamiga Reloaded.
+In case you are using a custom workbench setup, then you will need to install the Genesys TCP, set it up correctly (with the keys, etc) and that will be all, please follow the Bruno Antunes guide, the link is on the References section, focus mainly on the workbench software installation.
+
+As for the minimig core, the ESP module is a "modem", once you have set it right, you will first "dial-in" to connect to the internet, and then, you can use web browsers like aweb or even connect to the IRC! with the Unamiga Reloaded/ITX.
 
 ### References
 
