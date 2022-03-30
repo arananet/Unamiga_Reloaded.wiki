@@ -14,7 +14,7 @@ You might ask WHY??? because we can not map the connection between the firmware 
 
 **2.1-In the case of the ESP-12E** (available mostly on the Unamiga ITX) we do not need a separated programmer, we can program the firmware directly through the USB connector (it already has a serial to use programmer embedded).
 
-**Note:** in some cases, you might need to remove the FPGA module from the Unamiga ITX board in order to flash the ESP module because the TX and RX signals are actively used by the core.
+**Note:** In some cases, you might need to remove the FPGA module from the Unamiga ITX board in order to flash the ESP module because the TX and RX signals are actively used by the core.
 
 **3-Esptool**
 A Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips (ESP8266). This utility will be used to flash the slip firmware into the ESP-01 or ESP-12E device. There are two versions of it, one is python based (recommended) and one is console-based (haven't tried).
