@@ -27,7 +27,8 @@ After the python installation, you can download the Esptool on the official repo
 This will download the precompiled client without the need for the python installation.
 
 sudo apt-get update -y
-sudo apt-get install -y esptool 
+
+sudo apt-get install -y esptool
 
 Once we got the esptool available we will need to flash the firmware. To do that we first need to download the binary files on the Martin's slip firmware repository, [here](https://github.com/martin-ger/esp_slip_router/tree/master/firmware) inside that folder there are two precompiled binary files. One is the 0x00000.bin which is used to put the flash of the ESP device in blank. The other one is the current firmware that we need to flash, the 0x10000.bin  file.
 
@@ -44,6 +45,7 @@ crw-rw---- 1-root dialout 188, 30 mar 18 00:00 /dev/ttyUSB4
 Now that we know which is the port of the USB to the serial programmer we can map the serial device into a network address using the slattach. This is well documented on Martin's slip repository but I will put here an example of how to use it.
 
 sudo slattach -L -p slip -s 115200 /dev/ttyUSB4&
+
 sudo ifconfig sl0 192.168.240.2 pointopoint 192.168.240.1 up mtu 1500
 
 **Note that there will be no output when you run those two commands.**
@@ -53,15 +55,22 @@ Then we can telnet to the IP address of the sl0 interface which is the telnet 19
 Once you have correctly connected to the ESP device through the telnet command firstly you will need to set the SSID configuration of your router. Use these commands to set it.
 
 CMD>set ssid <the name of your SSID> 
+
 CMD>set password <wifi password> 
+
 CMD>set use_ap 0
+
 
 **Once you have configured this, we can follow up with additional configuration.**
 
 CMD>set bitrate 38400
+
 CMD>set speed 160
+
 CMD>portmap add TCP 23 192.168.240.2 23
+
 CMD>save
+
 CMD>reset
 
 Now with this setup, we will be able to connect through port 23 (telnet) instead of the 7777 one.
