@@ -6,22 +6,23 @@ In case you don't want to touch the original firmware, please close this page :)
 
 ### So what do we need for this?
 
-1-We need to have access to a Linux distribution. I recommend Ubuntu distribution for this work.
+**1-We need to have access to a Linux distribution. I recommend Ubuntu distribution for this work.**
 
 You might ask WHY??? because we can map the connection using Windows OS, only Linux-based allows us to map a serial device into a network device (see slattach command reference).
 
-2-In the case of the ESP-01 (available on the Unamiga Reloaded) we will need a USB to serial adapter, these ones are pretty cheap. Something similar to this, [ESP PROGRAMMER](https://es.aliexpress.com/item/32693314450.html?spm=a2g0o.productlist.0.0.53b459f6lmGwKz&algo_pvid=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11&algo_exp_id=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11-5&pdp_ext_f=%7B%22sku_id%22%3A%2266421586488%22%7D&pdp_pi=-1%3B1.82%3B-1%3B-1%40salePrice%3BEUR%3Bsearch-mainSearch).
+**2-In the case of the ESP-01** (available on the Unamiga Reloaded) we will need a USB to serial adapter, these ones are pretty cheap. Something similar to this, [ESP PROGRAMMER](https://es.aliexpress.com/item/32693314450.html?spm=a2g0o.productlist.0.0.53b459f6lmGwKz&algo_pvid=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11&algo_exp_id=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11-5&pdp_ext_f=%7B%22sku_id%22%3A%2266421586488%22%7D&pdp_pi=-1%3B1.82%3B-1%3B-1%40salePrice%3BEUR%3Bsearch-mainSearch).
 
-2.1-In the case of the ESP-12E (available mostly on the Unamiga ITX) we do not need a separated programmer, we can program the firmware directly through the USB connector (it already has a serial to use programmer embedded).
+**2.1-In the case of the ESP-12E** (available mostly on the Unamiga ITX) we do not need a separated programmer, we can program the firmware directly through the USB connector (it already has a serial to use programmer embedded).
 
-3-Esptool
+**3-Esptool**
 A Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips (ESP8266). This utility will be used to flash the slip firmware into the ESP-01 or ESP-12E device. There are two versions of it, one is python based (recommended) and one is console-based (haven't tried).
 
-3.1 Python-based installation, first you will need to install python on your Linux distribution. 
+**3.1 Python-based installation**
+(first, you will need to install python on your Linux distribution).
 
 After the python installation, you can download the Esptool on the official repo: https://github.com/espressif/esptool (click on the green code button and select Download ZIP). Place the file and decompress it into a folder.
 
-3.2 Esptool client installation
+**3.2 Esptool client installation**
 
 This will download the precompiled client without the need for the python installation.
 
@@ -45,16 +46,17 @@ Now that we know which is the port of the USB to the serial programmer we can ma
 sudo slattach -L -p slip -s 115200 /dev/ttyUSB4&
 sudo ifconfig sl0 192.168.240.2 pointopoint 192.168.240.1 up mtu 1500
 
-Note that there will be no output when you run those two commands.
+**Note that there will be no output when you run those two commands.**
 
 Then we can telnet to the IP address of the sl0 interface which is the telnet 192.168.240.1 7777
+
 Once you have correctly connected to the ESP device through the telnet command firstly you will need to set the SSID configuration of your router. Use these commands to set it.
 
 CMD>set ssid <the name of your SSID> 
 CMD>set password <wifi password> 
 CMD>set use_ap 0
 
-Once you have configured this, we can follow up with additional configuration.
+**Once you have configured this, we can follow up with additional configuration.**
 
 CMD>set bitrate 38400
 CMD>set speed 160
@@ -62,16 +64,27 @@ CMD>portmap add TCP 23 192.168.240.2 23
 CMD>save
 CMD>reset
 
-Now with this configuration, we will be able to connect through port 23 (telnet) instead of the 7777 one.
+Now with this setup, we will be able to connect through port 23 (telnet) instead of the 7777 one.
+
+### Final comments
 
 That was the "hard" part of the setup, as for the easy part (workbench setup), please note that the software shipped with the Unamiga Reloaded (the sd card sent as a gift which contains the workbench setup) already has the Genesys stack configured for this modules. So it should run/work directly by calling the Genesys stack and by clicking on the connect button.
 
 In case you are using a custom workbench setup, then you will need to install the Genesys TCP, set it up correctly (with the keys, etc) and that will be all. Since as for the minimig core the ESP is a "modem", once you have set it right, you will first "dial-in" to connect to the internet, and then, you can use web browsers like aweb or even connect to the IRC! with the Unamiga Reloaded.
 
-The information used to build this guide has taken from the Bruno Antunes blog, [here](https://blog.nootch.net/post/amiga-bbs-online-2019/) https://blog.nootch.net/post/amiga-bbs-online-2019/ (all copyrights to him :)). Also the one available at the Martin's slip repository, [here](https://github.com/martin-ger/esp_slip_router) https://github.com/martin-ger/esp_slip_router. Also there is a cool spanish guide (not unamiga reloaded related) made by my friend Primy which also explains the process for the Mist fpga device, [here](https://www.va-de-retro.com/foros/viewtopic.php?t=8351) https://www.va-de-retro.com/foros/viewtopic.php?t=8351
+### References
+
+The information used to build this guide has been taken from:
+
+the Bruno Antunes blog, [here](https://blog.nootch.net/post/amiga-bbs-online-2019/) https://blog.nootch.net/post/amiga-bbs-online-2019/ (all copyrights to him :)). 
+
+The Martin's slip repository, [here](https://github.com/martin-ger/esp_slip_router) https://github.com/martin-ger/esp_slip_router.
+
+There is a cool Spanish guide (not unamiga reloaded related) made by my friend Primy which also explains the process for the Mist FPGA device, [here](https://www.va-de-retro.com/foros/viewtopic.php?t=8351) https://www.va-de-retro.com/foros/viewtopic.php?t=8351
 
 ### Important note
 
 This is a work in progress, several testing must be made but it should work as-is. I take no responsibility for any damage to any equipment that results from the use of this guide. USE AT YOUR OWN RISK!
 
-Don't forget to buy me a kofeeeeee! [![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H2H51MPWG)
+Don't forget to buy me a kofeeeeee!
+[![ko-fi](https://www.ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/H2H51MPWG)
