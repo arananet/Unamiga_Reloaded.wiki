@@ -12,17 +12,17 @@ You might ask WHY??? because we can not map the connection between the firmware 
 
 **2-In the case of the ESP-01** (available on the Unamiga Reloaded) we will need a USB to serial adapter, these ones are pretty cheap. Something similar to this, [ESP PROGRAMMER](https://es.aliexpress.com/item/32693314450.html?spm=a2g0o.productlist.0.0.53b459f6lmGwKz&algo_pvid=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11&algo_exp_id=ec71bcbf-3ae8-4ac8-a950-ce682aefcc11-5&pdp_ext_f=%7B%22sku_id%22%3A%2266421586488%22%7D&pdp_pi=-1%3B1.82%3B-1%3B-1%40salePrice%3BEUR%3Bsearch-mainSearch).
 
-**2.1-In the case of the ESP-12E** (available mostly on the Unamiga ITX) we do not need a separated programmer, we can program the firmware directly through the USB connector (it already has a serial to use programmer embedded).
+**2.1-In the case of the ESP-12E** (available mostly on the Unamiga ITX) we do not need a separated programmer, we can program the firmware directly through the USB connector of the ESP-12E (wemos d1) module, (it already has a serial to use programmer embedded).
 
 **Note:** In some cases, you might need to remove the FPGA module from the Unamiga ITX board in order to flash the ESP module because the TX and RX signals are actively used by the core.
 
 **3-Esptool**
-A Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips (ESP8266). This utility will be used to flash the slip firmware into the ESP-01 or ESP-12E device. There are two versions of it, one is python based (recommended) and one is console-based (haven't tried).
+A Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips (ESP8266). This utility will be used to flash the slip firmware into the ESP-01 or ESP-12E device. There are two versions of it, one is python based (recommended) and one is console-based (haven't tried it yet).
 
 **3.1 Python-based installation**
 (first, you will need to install python on your Linux distribution).
 
-After the python installation, you can download the Esptool on the official repo: https://github.com/espressif/esptool (click on the green code button and select Download ZIP). Place the file and decompress it into a folder.
+After the python installation, you can download the Esptool on the official repo: https://github.com/espressif/esptool (click on the green code button and select Download ZIP). Place the ZIP file and decompress it into a folder.
 
 **3.2 Esptool client installation**
 
@@ -32,7 +32,7 @@ sudo apt-get update -y
 
 sudo apt-get install -y esptool
 
-Once we got the esptool available we will need to flash the firmware. To do that we first need to download the binary files on the Martin's slip firmware repository, [here](https://github.com/martin-ger/esp_slip_router/tree/master/firmware) inside that folder there are two precompiled binary files. One is the 0x00000.bin which is used to put the flash of the ESP device in blank. The other one is the current firmware that we need to flash, the 0x10000.bin  file.
+Once we got the esptool available we will need to flash the firmware. To do that first we need to download the binary files on Martin's slip firmware repository, [here](https://github.com/martin-ger/esp_slip_router/tree/master/firmware) https://github.com/martin-ger/esp_slip_router/tree/master/firmware. Inside that folder there are two precompiled binary files. One is the 0x00000.bin which is used to put the flash of the ESP device in blank. The other one is the current firmware that we need to flash, the 0x10000.bin  file.
 
 So download those two files into the ESPtool directory (in case you are using the python version), or in case you are using the native client, just download them and place them into a new folder called firmware.
 
@@ -44,7 +44,11 @@ This will display all the ttyUSB devices, for example, if the Linux kernel has s
 
 crw-rw---- 1-root dialout 188, 30 mar 18 00:00 /dev/ttyUSB4
 
-Now that we know which is the port of the USB to the serial programmer we can map the serial device into a network address using the slattach. This is well documented on Martin's slip repository but I will put here an example of how to use it.
+Now that we know which is the port of the USB to the serial programmer we can flash the two firmware into the ESP module with the next command:
+
+esptool.py --port /dev/ttyUSB4 write_flash -fs 8m 0x00000 firmware/0x00000.bin 0x10000 firmware/0x10000.bin
+
+Then, if the flashing goes OK, we need to map the serial device into a network address using the slattach. This is well documented on Martin's slip repository but I will put here an example of how to use it.
 
 sudo slattach -L -p slip -s 115200 /dev/ttyUSB4&
 
